@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinjal Kathiriya | Software Engineer</title>
+  <meta name="description" content="Portfolio of Kinjal Kathiriya, Software Engineer specializing in backend systems, AI applications, data platforms, and full-stack development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #070b16;
+      --bg-2: #0c1222;
+      --card: rgba(16, 24, 43, 0.78);
+      --card-2: rgba(22, 32, 56, 0.9);
+      --text: #f8fafc;
+      --muted: #a7b2c5;
+      --soft: #75829a;
+      --line: rgba(148, 163, 184, 0.2);
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --danger: #fb7185;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(96, 165, 250, .22), transparent 30%),
+        radial-gradient(circle at 86% 16%, rgba(167, 139, 250, .20), transparent 28%),
+        radial-gradient(circle at 70% 80%, rgba(52, 211, 153, .13), transparent 30%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    section { padding: 92px 20px; }
+    .container { max-width: var(--max); margin: 0 auto; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 11, 22, .75);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 14px 36px rgba(96,165,250,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text) !important;
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #dbeafe;
+      border: 1px solid rgba(96,165,250,.3);
+      background: rgba(96,165,250,.1);
+      font-weight: 700;
+      font-size: .86rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.9rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 5%, #bfdbfe 35%, #c4b5fd 70%, #bbf7d0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions, .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.35); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; box-shadow: 0 18px 44px rgba(96,165,250,.22); }
+    .btn-secondary { background: rgba(255,255,255,.06); }
+
+    .hero-card {
+      position: relative;
+      border-radius: 32px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-wrap {
+      border-radius: 26px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.08;
+      background: linear-gradient(135deg, rgba(96,165,250,.3), rgba(167,139,250,.3));
+    }
+
+    .profile-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mini-stat {
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .mini-stat strong { display: block; font-size: 1.2rem; }
+    .mini-stat span { color: var(--soft); font-size: .78rem; font-weight: 700; }
+
+    .section-head { margin-bottom: 34px; }
+    .section-kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.05; margin-bottom: 12px; }
+    .section-desc { max-width: 760px; color: var(--muted); font-size: 1.05rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .about-card { padding: 32px; }
+    .about-card p { color: var(--muted); margin-bottom: 16px; }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .highlight { padding: 20px; border-radius: 20px; background: rgba(255,255,255,.045); border: 1px solid var(--line); }
+    .highlight i { color: var(--accent-3); font-size: 1.28rem; margin-bottom: 12px; }
+    .highlight h3 { font-size: 1rem; margin-bottom: 4px; }
+    .highlight p { color: var(--soft); font-size: .9rem; margin: 0; }
+
+    .timeline { display: grid; gap: 18px; }
+    .experience-card { padding: 26px; position: relative; overflow: hidden; }
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      opacity: .82;
+    }
+
+    .exp-top { display: flex; justify-content: space-between; gap: 22px; margin-bottom: 12px; }
+    .role { font-size: 1.24rem; font-weight: 900; letter-spacing: -.03em; }
+    .company { color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .date { white-space: nowrap; color: #dbeafe; font-weight: 800; font-size: .92rem; padding: 8px 12px; border-radius: 999px; background: rgba(96,165,250,.1); border: 1px solid rgba(96,165,250,.2); align-self: flex-start; }
+    .bullets { margin-left: 20px; color: var(--muted); }
+    .bullets li { margin: 8px 0; }
+    .bullets strong { color: var(--text); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { font-size: .78rem; font-weight: 800; color: #dbeafe; padding: 7px 10px; border-radius: 999px; background: rgba(96,165,250,.09); border: 1px solid rgba(96,165,250,.2); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { overflow: hidden; display: flex; flex-direction: column; }
+    .project-visual { min-height: 190px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(96,165,250,.16), rgba(167,139,250,.16)); border-bottom: 1px solid var(--line); }
+    .project-visual i { font-size: 4rem; color: rgba(255,255,255,.82); }
+    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-size: 1.22rem; letter-spacing: -.03em; margin-bottom: 8px; }
+    .project-body p { color: var(--muted); margin-bottom: 14px; }
+    .project-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 16px; }
+    .project-link { padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 800; font-size: .86rem; background: rgba(255,255,255,.05); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; }
+    .skill-card h3 { font-size: 1.02rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .skill-card h3 i { color: var(--accent); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill { font-size: .82rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 9px; background: rgba(255,255,255,.035); }
+
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu-card { padding: 26px; }
+    .edu-card h3 { margin-bottom: 6px; }
+    .edu-card p { color: var(--muted); }
+
+    .contact-card { padding: 34px; text-align: center; background: linear-gradient(135deg, rgba(96,165,250,.14), rgba(167,139,250,.13)); }
+    .contact-card p { color: var(--muted); max-width: 720px; margin: 0 auto 24px; }
+    .contact-methods { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    footer { padding: 34px 20px; border-top: 1px solid var(--line); color: var(--soft); text-align: center; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .education-grid { grid-template-columns: 1fr; }
+      .projects-grid, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .highlights { grid-template-columns: repeat(2, 1fr); }
+      .hero-card { max-width: 430px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      section { padding: 70px 16px; }
+      .projects-grid, .skills-grid, .highlights { grid-template-columns: 1fr; }
+      .exp-top { flex-direction: column; gap: 10px; }
+      .date { white-space: normal; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .hero-actions, .socials, .contact-methods { align-items: stretch; }
+      .btn, .project-link { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Kinjal Kathiriya Home">
+        <span class="brand-mark">K</span>
+        <span>Kinjal Kathiriya</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><i class="fa-solid fa-code"></i> Full-Stack & Systems Engineer · AI · Cloud</div>
+          <h1><span class="gradient-text">Building scalable systems, AI products, and cloud architectures.</span></h1>
+          <p class="hero-subtitle">
+            I'm Kinjal Kathiriya, a Full-Stack & Systems Engineer with experience building production-grade cloud architectures, high-concurrency backend services, and AI-powered (RAG) applications using Python, TypeScript, React, Node.js, and AWS. I design distributed data pipelines, optimize database performance, and deploy mission-critical payment, auth, and event-driven workflows.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-rocket"></i> View Projects</a>
+            <a class="btn btn-secondary" href="mailto:kathiriyakinjal2211@gmail.com"><i class="fa-solid fa-envelope"></i> Email Me</a>
+          </div>
+          <div class="socials" style="margin-top:16px;">
+            <a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a class="project-link" href="http://www.linkedin.com/in/kinjal-kathiriya2211" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a class="project-link" href="https://kinjalkathiriya.netlify.app/" target="_blank"><i class="fa-solid fa-globe"></i> Portfolio</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="profile-wrap">
+            <img src="profile.jpg" alt="Kinjal Kathiriya profile photo" />
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>5+</strong><span>Years Exp.</span></div>
+            <div class="mini-stat"><strong>6</strong><span>Roles</span></div>
+            <div class="mini-stat"><strong>8+</strong><span>Projects</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">About</div>
+          <h2>Full-Stack & Systems Engineer focused on production reliability.</h2>
+          <p class="section-desc">I build production-grade cloud architectures, high-concurrency backend services, and AI-powered applications across the full SDLC.</p>
+        </div>
+        <div class="about-card card reveal">
+          <p>
+            I am a Full-Stack & Systems Engineer with 5+ years of experience building production-grade cloud architectures, high-concurrency backend services, and AI-powered (RAG) applications using Python, TypeScript, React, Node.js, and AWS. I specialize in designing distributed data pipelines, optimizing PostgreSQL/MySQL performance, and deploying mission-critical payment, auth, and event-driven workflows.
+          </p>
+          <p>
+            My experience includes marketplace engineering at SnapMatePhoto, data automation at Resilience, backend and distributed systems at ULimo, AI-powered recommendation features at Scriptus Solutions, full-stack platform development at ElayneTech, and web application development at Semicolon Solution.
+          </p>
+          <p>
+            I am recognized for strong system design fundamentals, production reliability, and scalable API architecture. I am actively seeking Software Engineer, Backend Engineer, AI Engineer, and Data Engineering opportunities where I can build scalable, reliable, and meaningful products.
+          </p>
+          <div class="highlights">
+            <div class="highlight"><i class="fa-solid fa-server"></i><h3>Backend Systems</h3><p>APIs, services, integrations, and event-driven workflows.</p></div>
+            <div class="highlight"><i class="fa-solid fa-brain"></i><h3>AI Products</h3><p>RAG, OpenAI, vector search, and intelligent automation.</p></div>
+            <div class="highlight"><i class="fa-solid fa-database"></i><h3>Data Platforms</h3><p>ETL pipelines, PySpark, Airflow, and distributed processing.</p></div>
+            <div class="highlight"><i class="fa-solid fa-cloud"></i><h3>Cloud & DevOps</h3><p>AWS, Docker, CI/CD, and production deployment.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Experience</div>
+          <h2>Professional Experience</h2>
+          <p class="section-desc">Production engineering, data analytics, backend, AI, and full-stack development.</p>
+        </div>
+        <div class="timeline">
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Software Engineer</div><div class="company">SnapMatePhoto</div></div><div class="date">June 2026 – Present</div></div>
+            <ul class="bullets">
+              <li>Engineer and maintain production-critical software supporting booking, payments, authentication, pricing, user management, and customer communication using <strong>PHP, MySQL, JavaScript, REST APIs, and SQL</strong>.</li>
+              <li>Architected and implemented a centralized event-driven Twilio messaging platform with webhook processing, delivery-status tracking, STOP/START preference management, and <strong>25+ automated notification workflows</strong>.</li>
+              <li>Strengthened application security through email verification, strong-password enforcement, phone-number validation, authentication improvements, and persistent mobile session management.</li>
+              <li>Enhanced pricing, booking, and payment workflows while validating <strong>100+ transactional scenarios</strong> to improve data integrity and production reliability.</li>
+              <li>Diagnose production issues across application, API, database, and infrastructure layers, perform root-cause analysis, and implement performance and reliability improvements.</li>
+            </ul>
+            <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">Twilio</span><span class="chip">Event-Driven</span></div>
+          </article>
+
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Research & Data Analyst</div><div class="company">Resilience, Inc.</div></div><div class="date">June 2026 – Present</div></div>
+            <ul class="bullets">
+              <li>Analyze large-scale CDC datasets using <strong>Python, SQL, Excel, and data visualization techniques</strong> to identify trends and generate actionable insights supporting evidence-based decision-making.</li>
+              <li>Develop reusable Python-based workflows for data cleaning, transformation, validation, analysis, and reporting to improve data quality and analytical efficiency.</li>
+              <li>Build analytical reports, dashboards, visualizations, and policy briefs that translate complex datasets into stakeholder-facing insights.</li>
+              <li>Automate repetitive data-processing and reporting workflows to improve analytical consistency, accuracy, and productivity.</li>
+              <li>Collaborate cross-functionally to define analytical requirements, validate findings, and communicate technical results.</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Dashboards</span><span class="chip">Automation</span><span class="chip">CDC Datasets</span></div>
+          </article>
+
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Software Developer Intern</div><div class="company">ULimo</div></div><div class="date">Aug 2025 – Dec 2025</div></div>
+            <ul class="bullets">
+              <li>Designed and deployed scalable backend services and REST APIs using <strong>Python, FastAPI, Docker, and AWS</strong>, reducing production response latency by <strong>50%</strong> (from 800ms to 400ms).</li>
+              <li>Engineered distributed data-processing pipelines handling <strong>100K+ records daily</strong> using PySpark, AWS EMR, and Apache Airflow.</li>
+              <li>Developed DAG-based workflows to automate data ingestion, transformation, scheduling, and distributed processing, reducing pipeline execution time by <strong>50%</strong>.</li>
+              <li>Automated testing, validation, and deployment workflows using GitHub Actions and CI/CD pipelines to improve software-delivery reliability.</li>
+              <li>Contributed to scalable cloud architecture emphasizing performance, fault tolerance, maintainability, and production reliability.</li>
+            </ul>
+            <div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">PySpark</span><span class="chip">Airflow</span><span class="chip">AWS EMR</span></div>
+          </article>
+
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Software Engineer</div><div class="company">Scriptus Solutions</div></div><div class="date">Jan 2023 – Dec 2023</div></div>
+            <ul class="bullets">
+              <li>Engineered scalable full-stack applications using <strong>React.js, Node.js, Express.js, and PostgreSQL</strong> across frontend, API, backend, and database layers.</li>
+              <li>Developed reusable React components and integrated responsive user interfaces with RESTful backend APIs to deliver end-to-end application functionality.</li>
+              <li>Designed REST APIs and distributed backend services supporting application workflows, system integrations, and real-time data processing.</li>
+              <li>Integrated AI-powered recommendation and personalization capabilities using machine-learning models and vector-search technologies.</li>
+              <li>Optimized PostgreSQL queries, indexing strategies, API execution paths, and backend workflows to improve system performance and reliability.</li>
+            </ul>
+            <div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">PostgreSQL</span><span class="chip">AI Recommendations</span></div>
+          </article>
+
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Software Developer</div><div class="company">ElayneTech</div></div><div class="date">Jan 2022 – Jan 2023</div></div>
+            <ul class="bullets">
+              <li>Developed full-stack web applications across frontend, backend, and database layers, contributing throughout requirements analysis, implementation, testing, and delivery.</li>
+              <li>Built responsive web interfaces using <strong>JavaScript, HTML5, CSS3</strong>, and reusable frontend development practices.</li>
+              <li>Developed server-side application functionality, RESTful APIs, CRUD operations, authentication workflows, and database-driven features.</li>
+              <li>Designed relational data models and integrated frontend applications with backend services to deliver end-to-end functionality.</li>
+              <li>Used Git-based version control and collaborative development practices to manage source code, enhancements, and application releases.</li>
+            </ul>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">REST APIs</span><span class="chip">Git</span></div>
+          </article>
+
+          <article class="experience-card card reveal">
+            <div class="exp-top"><div><div class="role">Software Developer</div><div class="company">Semicolon Solution</div></div><div class="date">Apr 2020 – Dec 2021</div></div>
+            <ul class="bullets">
+              <li>Developed full-stack web applications across frontend, backend, and database layers, contributing throughout requirements analysis, implementation, testing, and delivery.</li>
+              <li>Built responsive web interfaces using <strong>JavaScript, HTML5, CSS3</strong>, and reusable frontend development practices.</li>
+              <li>Developed server-side application functionality, RESTful APIs, CRUD operations, authentication workflows, and database-driven features.</li>
+              <li>Designed relational data models and integrated frontend applications with backend services to deliver end-to-end functionality.</li>
+              <li>Debugged application issues, performed functional testing, and improved application performance, usability, and maintainability.</li>
+              <li>Used Git-based version control and collaborative development practices to manage source code, enhancements, and application releases.</li>
+            </ul>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">REST APIs</span><span class="chip">Git</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Projects</div>
+          <h2>Featured Projects</h2>
+          <p class="section-desc">Selected projects aligned with software engineering, AI engineering, backend systems, distributed systems, data engineering, and machine learning roles.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-shirt"></i></div>
+            <div class="project-body">
+              <h3>SmartStyle AI</h3>
+              <p><strong>Full-Stack AI Recommendation Platform</strong></p>
+              <p>Built a full-stack AI recommendation platform using React.js, TypeScript, FastAPI, OpenAI API, and PostgreSQL to deliver personalized recommendations through a production-style web architecture.</p>
+              <ul class="bullets">
+                <li>Implemented a RAG pipeline using OpenAI embeddings and Pinecone vector database.</li>
+                <li>Developed data-ingestion pipelines, vector indexing, retrieval workflows, and intelligent caching.</li>
+                <li>Improved recommendation precision by <strong>50%</strong> and reduced inference latency by <strong>40%</strong>.</li>
+              </ul>
+              <div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">OpenAI</span><span class="chip">Pinecone</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-comments"></i></div>
+            <div class="project-body">
+              <h3>NexusChat AI</h3>
+              <p><strong>AI-Powered Real-Time Chat Platform</strong></p>
+              <p>Engineered a real-time full-stack AI chat platform using React.js, FastAPI, Node.js, and MongoDB with scalable frontend and backend architecture.</p>
+              <ul class="bullets">
+                <li>Implemented WebSockets and Server-Sent Events (SSE) for low-latency streaming responses.</li>
+                <li>Designed backend architecture supporting authentication, session management, and contextual memory.</li>
+                <li>Built API-driven frontend/backend integrations supporting asynchronous AI interactions.</li>
+              </ul>
+              <div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">WebSockets</span><span class="chip">MongoDB</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="project-body">
+              <h3>ScalePredict Analytics</h3>
+              <p><strong>Distributed Prediction & Analytics Platform</strong></p>
+              <p>Engineered a distributed data-processing and analytics platform using Python, PySpark, Apache Airflow, and AWS EMR.</p>
+              <ul class="bullets">
+                <li>Developed scalable FastAPI REST APIs to expose ML predictions to external applications.</li>
+                <li>Designed automated DAG-based pipelines for data ingestion, transformation, and processing.</li>
+                <li>Improved workflow reliability through fault-tolerant pipeline design and automation.</li>
+              </ul>
+              <div class="chips"><span class="chip">PySpark</span><span class="chip">Airflow</span><span class="chip">AWS EMR</span><span class="chip">FastAPI</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-network-wired"></i></div>
+            <div class="project-body">
+              <h3>File Retrieval Engine</h3>
+              <p><strong>Distributed Systems Search Platform</strong></p>
+              <p>Built Java-based file retrieval systems using ZeroMQ, RPC, POSIX sockets, multithreading, and layered application architecture.</p>
+              <ul class="bullets">
+                <li>Implemented client-server communication using socket programming and RPC patterns.</li>
+                <li>Designed concurrent retrieval workflows for faster file lookup and response handling.</li>
+                <li>Strengthened understanding of distributed systems, networking, and reliability.</li>
+              </ul>
+              <div class="chips"><span class="chip">Java</span><span class="chip">ZeroMQ</span><span class="chip">RPC</span><span class="chip">Sockets</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="project-body">
+              <h3>ML Recommendation System</h3>
+              <p><strong>PCA & Item-Based Recommendation Models</strong></p>
+              <p>Developed recommendation models using Python, PCA, similarity scoring, and machine learning workflows to personalize item suggestions.</p>
+              <ul class="bullets">
+                <li>Performed data preprocessing, feature engineering, and dimensionality reduction.</li>
+                <li>Compared ranking and similarity strategies to improve recommendation relevance.</li>
+                <li>Documented model behavior through notebooks and evaluation metrics.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">PCA</span><span class="chip">ML</span><span class="chip">Recommendation</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="project-body">
+              <h3>Crime Prediction & Document Clustering</h3>
+              <p><strong>Regression, Clustering & NLP Analytics</strong></p>
+              <p>Built machine learning workflows for crime regression analysis and document clustering using Python-based data science techniques.</p>
+              <ul class="bullets">
+                <li>Cleaned and transformed datasets for predictive modeling and clustering.</li>
+                <li>Applied regression and unsupervised learning methods to extract patterns.</li>
+                <li>Visualized model insights to support interpretable data analysis.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Regression</span><span class="chip">Clustering</span><span class="chip">NLP</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-tree"></i></div>
+            <div class="project-body">
+              <h3>KNN & Tree-Based Classification</h3>
+              <p><strong>Supervised Machine Learning Models</strong></p>
+              <p>Implemented classification models using KNN, decision trees, evaluation metrics, and structured experimentation workflows.</p>
+              <ul class="bullets">
+                <li>Trained and evaluated supervised models on structured datasets.</li>
+                <li>Compared classification accuracy, precision, recall, and model tradeoffs.</li>
+                <li>Used preprocessing and feature selection to improve prediction quality.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">KNN</span><span class="chip">Decision Trees</span><span class="chip">Scikit-learn</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project-card card reveal">
+            <div class="project-visual"><i class="fa-solid fa-filter"></i></div>
+            <div class="project-body">
+              <h3>Data Preprocessing Pipeline</h3>
+              <p><strong>ETL, Cleaning & Feature Engineering</strong></p>
+              <p>Created a reusable data preprocessing workflow for cleaning, transforming, validating, and preparing datasets for machine learning.</p>
+              <ul class="bullets">
+                <li>Automated missing value handling, encoding, normalization, and validation steps.</li>
+                <li>Improved dataset readiness for downstream ML training and analysis.</li>
+                <li>Designed modular Python functions for repeatable data workflows.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">ETL</span><span class="chip">Data Cleaning</span><span class="chip">Feature Engineering</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Skills</div>
+          <h2>Technical Skills</h2>
+          <p class="section-desc">A practical stack across backend engineering, full-stack development, cloud, AI, data engineering, and mobile development.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-code"></i> Languages</h3><div class="skill-list"><span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span><span class="skill-pill">PHP</span><span class="skill-pill">SQL</span><span class="skill-pill">Swift</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-window-maximize"></i> Frontend</h3><div class="skill-list"><span class="skill-pill">React.js</span><span class="skill-pill">Next.js</span><span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span><span class="skill-pill">HTML5</span><span class="skill-pill">CSS3</span><span class="skill-pill">Tailwind CSS</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-gears"></i> Backend & APIs</h3><div class="skill-list"><span class="skill-pill">FastAPI</span><span class="skill-pill">Node.js</span><span class="skill-pill">Express.js</span><span class="skill-pill">PHP</span><span class="skill-pill">REST APIs</span><span class="skill-pill">WebSockets</span><span class="skill-pill">SSE</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-brain"></i> AI & ML</h3><div class="skill-list"><span class="skill-pill">Generative AI</span><span class="skill-pill">LLMs</span><span class="skill-pill">RAG</span><span class="skill-pill">OpenAI API</span><span class="skill-pill">Embeddings</span><span class="skill-pill">Vector Search</span><span class="skill-pill">Pinecone</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-database"></i> Databases</h3><div class="skill-list"><span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">MongoDB</span><span class="skill-pill">Firebase</span><span class="skill-pill">AWS S3</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-cloud"></i> Cloud & DevOps</h3><div class="skill-list"><span class="skill-pill">AWS</span><span class="skill-pill">Docker</span><span class="skill-pill">GitHub Actions</span><span class="skill-pill">CI/CD</span><span class="skill-pill">Git</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-diagram-project"></i> Data Engineering</h3><div class="skill-list"><span class="skill-pill">PySpark</span><span class="skill-pill">Apache Airflow</span><span class="skill-pill">AWS EMR</span><span class="skill-pill">ETL</span><span class="skill-pill">Data Pipelines</span></div></div>
+          <div class="skill-card card reveal"><h3><i class="fa-solid fa-mobile-screen-button"></i> Engineering</h3><div class="skill-list"><span class="skill-pill">Distributed Systems</span><span class="skill-pill">System Design</span><span class="skill-pill">OOP</span><span class="skill-pill">Algorithms</span><span class="skill-pill">API Design</span><span class="skill-pill">Performance Optimization</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">Education</div>
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <div class="edu-card card reveal">
+            <h3>DePaul University</h3>
+            <p><strong>Master of Computer Science</strong></p>
+            <p>Chicago, IL · 2024 – 2026</p>
+          </div>
+          <div class="edu-card card reveal">
+            <h3>AURO University</h3>
+            <p><strong>Bachelor of Science in Information Technology</strong></p>
+            <p>Surat, India · Jun 2020 – Jun 2023</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card card reveal">
+          <div class="section-kicker">Contact</div>
+          <h2>Let's build something impactful.</h2>
+          <p>I am open to Software Engineer, Backend Engineer, AI Engineer, Full-Stack Engineer, and Data Engineering opportunities.</p>
+          <div class="contact-methods">
+            <a class="btn btn-primary" href="mailto:kathiriyakinjal2211@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+            <a class="btn btn-secondary" href="http://www.linkedin.com/in/kinjal-kathiriya2211" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/kinjal-kathiriya" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Kinjal Kathiriya. Built with HTML, CSS, and JavaScript.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
